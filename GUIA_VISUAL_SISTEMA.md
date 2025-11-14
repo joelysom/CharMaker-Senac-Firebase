@@ -4,19 +4,19 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                          LOGIN PAGE (/)                          │
+│                          LOGIN PAGE (/)                         │
 │                    Email, Senha, Nome, Idade                    │
 └────────────┬────────────────────────────────────────────────────┘
              │
              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                    GENDER SELECTION PAGE (/gender-select)        │
+│                    GENDER SELECTION PAGE (/gender-select)       │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │   📚 Meus Personagens  │  Sair                          │   │
+│  │   📚 Meus Personagens  │  Sair                           │   │
 │  └──────────────────────────────────────────────────────────┘   │
-│                                                                   │
+│                                                                 │
 │  ┌──────────────────┐              ┌──────────────────┐         │
-│  │   👩 Feminino    │              │  👨 Masculino    │         │
+│  │   👩 Feminino    │             │  👨 Masculino    │         │
 │  │   Criar novo...  │              │   Criar novo...  │         │
 │  └──────────────────┘              └──────────────────┘         │
 └────────────┬────────────────────────────────────────────────────┘
@@ -70,15 +70,15 @@ Renderiza lista com filtro por gênero
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                   MyCharacters.jsx (Galeria)                    │
-│                                                                   │
+│                                                                 │
 │   Personagem: "Minha Elfa"                                      │
-│   Corpo: Tipo 2  │  Pele: Branca  │  Rosto: A5                 │
-│   Cabelo: Ondulado (ID 15)  │  Data: 20/12/2024               │
-│                                                                   │
-│   ┌─────────────┐  ┌─────────────┐                             │
+│   Corpo: Tipo 2  │  Pele: Branca  │  Rosto: A5                  │
+│   Cabelo: Ondulado (ID 15)  │  Data: 20/12/2024                 │
+│                                                                 │
+│   ┌─────────────┐  ┌─────────────┐                              │
 │   │ ✏️ Editar   │  │ 🗑️ Deletar  │                             │
-│   └────────┬────┘  └─────────────┘                             │
-└────────────┼─────────────────────────────────────────────────────┘
+│   └────────┬────┘  └─────────────┘                              │
+└────────────┼────────────────────────────────────────────────────┘
              │
              │ handleLoadCharacter(character)
              │   ├─ localStorage.setItem('selectedCharacter', JSON)
@@ -86,36 +86,36 @@ Renderiza lista com filtro por gênero
              │
              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│            localStorage (Memória Temporária)                     │
-│                                                                   │
+│            localStorage (Memória Temporária)                    │
+│                                                                 │
 │  selectedCharacter: {                                           │
 │    "id": "char_123",                                            │
 │    "characterName": "Minha Elfa",                               │
 │    "gender": "FEMALE",                                          │
-│    "bodyType": "body2",        ◄──── Valores Salvos            │
-│    "skinColor": "skin5",       ◄────                           │
-│    "faceOption": "face5",      ◄────                           │
-│    "hairId": 15,               ◄────                           │
+│    "bodyType": "body2",        ◄──── Valores Salvos             │
+│    "skinColor": "skin5",       ◄────                            │
+│    "faceOption": "face5",      ◄────                            │
+│    "hairId": 15,               ◄────                            │
 │    ...                                                          │
 │  }                                                              │
-└────────────┬─────────────────────────────────────────────────────┘
+└────────────┬────────────────────────────────────────────────────┘
              │
              │ Navega para /Female
              │
              ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │        homeFemale.jsx (Editor 3D) - Mount do Componente         │
-│                                                                   │
+│                                                                 │
 │  useEffect(() => {                                              │
 │    const saved = localStorage.getItem('selectedCharacter') ◄──┐ │
-│    if (saved) {                                              │ │ │
+│    if (saved) {                                             │ │ │
 │      const char = JSON.parse(saved)    ◄──────────────────┐ │ │ │
-│                                                            │ │ │ │
-│      setSelectedBodyType('body2')      ←─ Aplica body    │ │ │ │
-│      setSelectedSkinColor('skin5')     ←─ Aplica skin    │ │ │ │
-│      setSelectedFaceOption('face5')    ←─ Aplica face    │ │ │ │
-│      setSelectedHair(15)               ←─ Aplica hair    │ │ │ │
-│                                                            │ │ │ │
+│                                                           │ │ │ │
+│      setSelectedBodyType('body2')      ←─ Aplica body     │ │ │ │
+│      setSelectedSkinColor('skin5')     ←─ Aplica skin     │ │ │ │
+│      setSelectedFaceOption('face5')    ←─ Aplica face     │ │ │ │
+│      setSelectedHair(15)               ←─ Aplica hair     │ │ │ │
+│                                                           │ │ │ │
 │      localStorage.removeItem('selectedCharacter')  ◄────┐ │ │ │ │
 │    }                                                    │ │ │ │ │
 │  }, [])                                                 │ │ │ │ │
@@ -124,27 +124,27 @@ Renderiza lista com filtro por gênero
 └────────────┬─────────────────────────────────────────────────────┘
              │
              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│           3D Scene - Reação aos Mudanças de State               │
-│                                                                   │
+┌────────────────────────────────────────────────────────────────┐
+│           3D Scene - Reação aos Mudanças de State              │
+│                                                                │
 │  Existem useEffect hooks que reagem às mudanças:               │
-│                                                                   │
-│  useEffect(() => {                                              │
-│    // quando selectedBodyType muda → carrega modelo corpo       │
+│                                                                │
+│  useEffect(() => {                                             │
+│    // quando selectedBodyType muda → carrega modelo corpo      │
 │    // quando selectedSkinColor muda → atualiza textura pele    │
 │    // quando selectedFaceOption muda → atualiza textura rosto  │
 │    // quando selectedHair muda → carrega modelo cabelo         │
 │  }, [selectedBodyType, selectedSkinColor, selectedFaceOption,  │
-│      selectedHair])                                              │
-│                                                                   │
+│      selectedHair])                                            │
+│                                                                │
 │  ┌─────────────────────────────────────────┐                   │
-│  │     MODELO 3D RENDERIZADO COM TODAS    │                   │
+│  │     MODELO 3D RENDERIZADO COM TODAS     │                   │
 │  │     AS CARACTERÍSTICAS ORIGINAIS        │                   │
 │  │                                         │                   │
-│  │     👩 Corpo 2                          │                   │
-│  │     Pele Branca                        │                   │
-│  │     Rosto A5                           │                   │
-│  │     Cabelo Ondulado ID 15              │                   │
+│  │     👩 Corpo 2                         │                   │
+│  │     Pele Branca                         │                   │
+│  │     Rosto A5                            │                   │
+│  │     Cabelo Ondulado ID 15               │                   │
 │  │                                         │                   │
 │  └─────────────────────────────────────────┘                   │
 └─────────────────────────────────────────────────────────────────┘
@@ -227,22 +227,22 @@ App
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│ 1. CRIAÇÃO (Create)                                               │
+│ 1. CRIAÇÃO (Create)                                              │
 │    - User vai para /Female ou /Male                              │
 │    - Seleciona características                                   │
-│    - Clica "💾 Salvar Personagem"                               │
-│    - characterService.saveCharacter() criado em Firebase        │
+│    - Clica "💾 Salvar Personagem"                                │
+│    - characterService.saveCharacter() criado em Firebase         │
 └──────────────────────────────────────────────────────────────────┘
                             ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│ 2. ARMAZENAMENTO (Storage)                                        │
+│ 2. ARMAZENAMENTO (Storage)                                       │
 │    Firebase Firestore:                                           │
 │    users/{userId}/characters/{charId}                            │
-│    └─ bodyType, skinColor, faceOption, hairId, etc.             │
+│    └─ bodyType, skinColor, faceOption, hairId, etc.              │
 └──────────────────────────────────────────────────────────────────┘
                             ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│ 3. LISTAGEM (Read - List)                                         │
+│ 3. LISTAGEM (Read - List)                                        │
 │    - User clica "📚 Meus Personagens"                            │
 │    - MyCharacters carrega via useCharacters(userId)              │
 │    - Renderiza galeria com filtro por gênero                     │
@@ -259,23 +259,23 @@ App
 │ 5. CARREGAMENTO NO EDITOR (Load from localStorage)               │
 │    - homeFemale/homeMale monta                                   │
 │    - useEffect detecta selectedCharacter no localStorage         │
-│    - Aplica bodyType, skinColor, faceOption, hairId ao state   │
-│    - 3D reage e renderiza com características originais         │
+│    - Aplica bodyType, skinColor, faceOption, hairId ao state     │
+│    - 3D reage e renderiza com características originais          │
 └──────────────────────────────────────────────────────────────────┘
                             ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│ 6. EDIÇÃO (Update)                                                │
+│ 6. EDIÇÃO (Update)                                               │
 │    - User modifica características                               │
 │    - State muda → 3D atualiza em tempo real                      │
-│    - User clica "💾 Salvar Personagem"                          │
-│    - characterService.updateCharacter() atualiza em Firebase    │
+│    - User clica "💾 Salvar Personagem"                           │
+│    - characterService.updateCharacter() atualiza em Firebase     │
 └──────────────────────────────────────────────────────────────────┘
                             ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│ 7. DELEÇÃO (Delete)                                               │
-│    - User clica "🗑️ Deletar" em MyCharacters                    │
+│ 7. DELEÇÃO (Delete)                                              │
+│    - User clica "🗑️ Deletar" em MyCharacters                     │
 │    - Confirma exclusão                                           │
-│    - characterService.deleteCharacter() remove de Firebase      │
+│    - characterService.deleteCharacter() remove de Firebase       │
 │    - Personagem desaparece da galeria                            │
 └──────────────────────────────────────────────────────────────────┘
 ```
@@ -284,20 +284,20 @@ App
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│ Personagem Salvo no Firebase:                                    │
-│                                                                   │
+│ Personagem Salvo no Firebase:                                   │
+│                                                                 │
 │ {                                                               │
 │   "id": "char_abc123",                                          │
 │   "userId": "user_xyz789",                                      │
 │   "characterName": "Minha Elfa",                                │
 │   "gender": "FEMALE",                                           │
-│   "bodyType": "body2",          ◄── Tipo 2 (corpo mais curvo)  │
+│   "bodyType": "body2",          ◄── Tipo 2 (corpo mais curvo)   │
 │   "skinColor": "skin5",         ◄── Branco                      │
-│   "faceOption": "face5",        ◄── A5 (rosto branco)         │
-│   "hairId": 15,                 ◄── Ondulado tipo 2            │
-│   "hairCategory": "ONDULADO",   ◄── auto-calculado             │
+│   "faceOption": "face5",        ◄── A5 (rosto branco)           │
+│   "hairId": 15,                 ◄── Ondulado tipo 2             │
+│   "hairCategory": "ONDULADO",   ◄── auto-calculado              │
 │   "characterName": "Minha Elfa",                                │
-│   "description": "Elfa guerreira do reino das florestas",      │
+│   "description": "Elfa guerreira do reino das florestas",       │
 │   "createdAt": 1703033600000,                                   │
 │   "updatedAt": 1703033600000                                    │
 │ }                                                               │
@@ -307,43 +307,43 @@ App
                             │
                             ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│ handleLoadCharacter() executa:                                   │
-│                                                                   │
+│ handleLoadCharacter() executa:                                  │
+│                                                                 │
 │ 1. localStorage.setItem('selectedCharacter',                    │
 │    JSON.stringify(character))                                   │
-│                                                                   │
+│                                                                 │
 │ 2. navigate('/Female')                                          │
 └─────────────────────────────────────────────────────────────────┘
                             │
                             ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │ homeFemale.jsx monta com useEffect:                             │
-│                                                                   │
+│                                                                 │
 │ const saved = localStorage.getItem('selectedCharacter')         │
 │ // Retorna o JSON acima                                         │
-│                                                                   │
-│ setSelectedBodyType('body2')      ◄── Modelo com curvas        │
-│ setSelectedSkinColor('skin5')      ◄── Textura pele branca     │
-│ setSelectedFaceOption('face5')     ◄── Rosto branco feminino  │
-│ setSelectedHair(15)                ◄── Cabelo ondulado tipo 2  │
+│                                                                 │
+│ setSelectedBodyType('body2')      ◄── Modelo com curvas         │
+│ setSelectedSkinColor('skin5')      ◄── Textura pele branca      │
+│ setSelectedFaceOption('face5')     ◄── Rosto branco feminino    │
+│ setSelectedHair(15)                ◄── Cabelo ondulado tipo 2   │
 └─────────────────────────────────────────────────────────────────┘
                             │
                             ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│ 3D Scene Reage:                                                  │
-│                                                                   │
-│ useEffect([selectedBodyType, ...]) ◄── Detecta mudanças        │
-│   ├─ Carrega GBody_1.glb (tipo 2)                              │
-│   ├─ Carrega GFace_1.glb (tipo 2)                              │
-│   ├─ Aplica textura BRANCO.png ao corpo                        │
-│   ├─ Aplica textura BRANCO_2.png ao rosto                      │
-│   └─ Carrega Ondulado_1.glb (hair ID 15)                       │
-│                                                                   │
-│ RESULTADO:                                                       │
+│ 3D Scene Reage:                                                 │
+│                                                                 │
+│ useEffect([selectedBodyType, ...]) ◄── Detecta mudanças         │
+│   ├─ Carrega GBody_1.glb (tipo 2)                               │
+│   ├─ Carrega GFace_1.glb (tipo 2)                               │
+│   ├─ Aplica textura BRANCO.png ao corpo                         │
+│   ├─ Aplica textura BRANCO_2.png ao rosto                       │
+│   └─ Carrega Ondulado_1.glb (hair ID 15)                        │
+│                                                                 │
+│ RESULTADO:                                                      │
 │ ┌──────────────────────────┐                                    │
-│ │  👩 Minha Elfa           │                                    │
+│ │  👩 Minha Elfa           │                                   │
 │ │  Exatamente como estava  │                                    │
-│ │  quando foi salva! ✨    │                                    │
+│ │  quando foi salva! ✨    │                                   │
 │ └──────────────────────────┘                                    │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -352,24 +352,24 @@ App
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│ 1. AUTENTICAÇÃO                                             │
+│ 1. AUTENTICAÇÃO                                            │
 │    - useAuth() verifica se user existe                     │
 │    - Se não, redireciona para login                        │
 │    - PrivateRoute protege /my-characters                   │
 └────────────────────────────────────────────────────────────┘
                         ▼
 ┌────────────────────────────────────────────────────────────┐
-│ 2. AUTORIZAÇÃO                                              │
-│    - useCharacters(userId) filtra por userId              │
+│ 2. AUTORIZAÇÃO                                             │
+│    - useCharacters(userId) filtra por userId               │
 │    - Firebase rules garantem acesso apenas ao próprio user │
-│    - Não consegue acessar personagens de outros           │
+│    - Não consegue acessar personagens de outros            │
 └────────────────────────────────────────────────────────────┘
                         ▼
 ┌────────────────────────────────────────────────────────────┐
-│ 3. VALIDAÇÃO DE DADOS                                       │
-│    - characterService valida estrutura de dados           │
-│    - localStorage limpo automaticamente após uso          │
-│    - Tratamento de erros com try/catch                    │
+│ 3. VALIDAÇÃO DE DADOS                                      │
+│    - characterService valida estrutura de dados            │
+│    - localStorage limpo automaticamente após uso           │
+│    - Tratamento de erros com try/catch                     │
 └────────────────────────────────────────────────────────────┘
 ```
 
